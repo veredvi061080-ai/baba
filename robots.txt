@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://babaoracle.com/sitemap.xml
+Sitemap: https://babaorcale.com/sitemap.xml
