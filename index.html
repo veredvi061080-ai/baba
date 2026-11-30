@@ -433,6 +433,14 @@
     transition:background .2s, color .2s;
   }
   .copy-btn:hover{background:var(--gold-1); color:var(--black-1);}
+  .contact-form{scroll-margin-top:90px; margin:30px auto 0; max-width:460px; display:grid; gap:12px; text-align:start;}
+  .contact-form h3{font-family:var(--serif); color:var(--gold-1); font-size:19px; text-align:center; margin:0 0 4px;}
+  .contact-form label{display:grid; gap:6px; font-size:14px; color:var(--cream-2);}
+  .contact-form input,.contact-form textarea{font:inherit; font-size:16px; padding:11px 14px; border-radius:10px; border:1px solid rgba(240,207,124,.45); background:rgba(240,207,124,.06); color:var(--cream-1); width:100%; box-sizing:border-box;}
+  .contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--gold-1); outline-offset:1px;}
+  .contact-form .hp{display:none;}
+  .contact-form .btn{justify-self:center;}
+  .contact-form .sent-ok{text-align:center; color:var(--gold-1); font-weight:600; margin:0;}
   .order-ctas{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
   .note-small{text-align:center; font-size:13px; color:#a99c7f; margin-top:22px;}
   .intl-note{
@@ -809,24 +817,33 @@
       <p class="sub-lead he">החפיסה מוכנה ויוצאת למשלוח. מזמינים ב־250 ₪ בשלושה צעדים פשוטים:</p>
       <p class="sub-lead en" hidden>The deck is ready to ship. Order now for ₪250 in three simple steps:</p>
       <div class="steps he">
-        <div class="step-row"><div class="n">1</div><p>העבירו <b>250 ₪</b> בביט או בפייבוקס למספר הטלפון המופיע למטה (אלון ג'ייקוב)</p></div>
-        <div class="step-row"><div class="n">2</div><p>שלחו הודעה עם <b>שם מלא, כתובת למשלוח וטלפון ליצירת קשר</b></p></div>
+        <div class="step-row"><div class="n">1</div><p>ממלאים <b>שם וכתובת למשלוח</b> בדף ההזמנה</p></div>
+        <div class="step-row"><div class="n">2</div><p>משלמים <b>250 ₪</b> בביט או בפייבוקס, המספר מופיע בשלב התשלום</p></div>
         <div class="step-row"><div class="n">3</div><p>נחזור אליכם לאישור ההזמנה, ונעדכן ברגע שהחפיסה יוצאת למשלוח</p></div>
       </div>
       <div class="steps en" hidden>
-        <div class="step-row"><div class="n">1</div><p>Transfer <b>₪250</b> via Bit or PayBox (Israeli payment apps) to the phone number below</p></div>
-        <div class="step-row"><div class="n">2</div><p>Send a message with your <b>full name, shipping address and contact phone number</b></p></div>
+        <div class="step-row"><div class="n">1</div><p>Fill in your <b>name and shipping address</b> on the order page</p></div>
+        <div class="step-row"><div class="n">2</div><p>Pay <b>₪250</b> via Bit or PayBox (Israeli payment apps), the number appears at the payment step</p></div>
         <div class="step-row"><div class="n">3</div><p>We'll confirm your order, and update you as soon as the deck ships</p></div>
       </div>
-      <div class="phone-box">
-        <span class="num" id="phoneNum">058-5515948</span>
-        <button class="copy-btn" id="copyBtn"><span class="he">העתקת מספר</span><span class="en" hidden>Copy Number</span></button>
-      </div>
       <div class="order-ctas">
-        <a href="tel:0509333025" class="btn btn-primary"><span class="he">התקשרו עכשיו</span><span class="en" hidden>Call Now</span></a>
+        <a href="order/" class="btn btn-primary"><span class="he">להזמנת חפיסה</span><span class="en" hidden>Order a Deck</span></a>
         <a href="https://www.instagram.com/baba713994" target="_blank" rel="noopener" class="btn btn-ghost"><span class="he">שלחו הודעה באינסטגרם</span><span class="en" hidden>Message on Instagram</span></a>
       </div>
       <p class="intl-note en" hidden>International customers: Bit and PayBox only work with Israeli phone numbers, so for now please reach out via Instagram or email to arrange payment and shipping. A full international checkout is coming soon.</p>
+      <form class="contact-form" id="contact" action="https://formsubmit.co/alonjacob87@gmail.com" method="POST">
+        <h3><span class="he">יש שאלה? השאירו פרטים ונחזור אליכם</span><span class="en" hidden>Have a question? Leave your details and we'll get back to you</span></h3>
+        <input type="hidden" name="_subject" value="פנייה חדשה מאתר באבא">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://babaoracle.com/?sent=1#contact">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+        <label><span class="he">שם</span><span class="en" hidden>Name</span><input name="שם" required autocomplete="name"></label>
+        <label><span class="he">מייל</span><span class="en" hidden>Email</span><input type="email" name="email" required autocomplete="email" dir="ltr"></label>
+        <label><span class="he">טלפון (לא חובה)</span><span class="en" hidden>Phone (optional)</span><input type="tel" name="טלפון" autocomplete="tel" dir="ltr"></label>
+        <label><span class="he">הודעה</span><span class="en" hidden>Message</span><textarea name="הודעה" rows="3" required></textarea></label>
+        <button type="submit" class="btn btn-primary"><span class="he">שליחה</span><span class="en" hidden>Send</span></button>
+        <p class="sent-ok" id="sentOk" hidden><span class="he">תודה, קיבלנו. נחזור אליכם במייל.</span><span class="en" hidden>Thanks, got it. We'll reply by email.</span></p>
+      </form>
       <p class="note-small he">האתר בשלב הצגה ראשונית - עמוד הזמנות מלא עם סליקה ישירה יעלה בקרוב.</p>
       <p class="note-small en" hidden>This site is an early preview - a full checkout page with direct payment is coming soon.</p>
     </div>
@@ -911,17 +928,8 @@
   toggle.addEventListener('click', () => nav.classList.toggle('open'));
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
 
-  // copy phone
-  const copyBtn = document.getElementById('copyBtn');
-  copyBtn.addEventListener('click', () => {
-    const num = document.getElementById('phoneNum').textContent.trim();
-    navigator.clipboard.writeText(num.replace(/-/g,'')).catch(() => { const r=document.createRange(); r.selectNodeContents(document.getElementById('phoneNum')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); return Promise.reject(); }).then(() => {
-      const visible = copyBtn.querySelector(currentLang === 'en' ? '.en' : '.he');
-      const original = META[currentLang].copy;
-      if(visible) visible.textContent = META[currentLang].copied;
-      setTimeout(()=> { if(visible) visible.textContent = original; }, 1800);
-    });
-  });
+  // contact form: thank-you note after FormSubmit redirects back with ?sent=1
+  if(new URLSearchParams(location.search).get('sent')==='1'){ const ok=document.getElementById('sentOk'); if(ok) ok.hidden=false; }
 
   // reveal on scroll (progressive enhancement: elements are visible by default;
   // JS hides them briefly then fades them in, with a safety timeout so nothing
