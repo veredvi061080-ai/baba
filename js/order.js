@@ -6,6 +6,8 @@
   if (!form) return;
   var track = window.babaTrack || function () {};
   var qty = $('oQty'), started = false, order = null;
+  // Ads land here directly; the ad set optimizes for ViewContent, so fire it on arrival.
+  track('ViewContent', { currency: 'ILS', value: c.price, content_name: 'חפיסת באבא', content_type: 'product' });
 
   function total() { return c.price * Number(qty.value) + (c.shipping || 0); }
   function render() {
