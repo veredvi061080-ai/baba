@@ -4,7 +4,7 @@ window.BABA_CONFIG = {
   shipping: 0,              // shipping fee in ILS: 0 = "כולל משלוח", null = not shown (Vered 22.11: 250 incl. shipping)
   maxQty: 5,
 
-  payUrl: "",               // Grow payment page link. Empty = pay with Bit / PayBox below
+  payUrl: "https://secure.cardcom.solutions/EA/EA5/eJTbBwKZN0G6487gn05XyQ", // Cardcom payment page (collects shipping address). Empty = Bit / PayBox form only
   bitPhone: "058-5515948",  // Bit / PayBox number
   bitName: "אלון ג'ייקוב",
   waPhone: "972509333025",  // WhatsApp number that receives orders (international format)

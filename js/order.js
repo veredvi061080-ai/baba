@@ -49,7 +49,6 @@
     $('pId').textContent = order.id;
     $('pSum').textContent = order.qty + ' × חפיסת באבא · ' + order.total.toLocaleString('he-IL') + ' ₪';
     $('pAddr').textContent = order.name + ', ' + order.street + (order.apt ? ' ' + order.apt : '') + ', ' + order.city;
-    if (c.payUrl) { $('payGrow').hidden = false; $('payBit').hidden = true; $('payGrowBtn').href = c.payUrl; }
     form.hidden = true; step2.hidden = false;
     step2.scrollIntoView({ behavior: 'smooth', block: 'start' });
     track('AddPaymentInfo', { currency: 'ILS', value: order.total, num_items: order.qty, content_name: 'חפיסת באבא' });
@@ -66,7 +65,7 @@
     var o = order, lines = [
       'הזמנה חדשה - חפיסת באבא', 'מספר הזמנה: ' + o.id,
       'כמות: ' + o.qty + ' · סה"כ ' + o.total + ' ₪',
-      'שולם ב: ' + (c.payUrl ? 'כרטיס אשראי / ביט (דף תשלום)' : 'ביט / פייבוקס ל-' + c.bitPhone),
+      'שולם ב: ביט / פייבוקס ל-' + c.bitPhone,
       '', 'שם: ' + o.name, 'טלפון: ' + o.phone
     ];
     if (o.email) lines.push('מייל: ' + o.email);
@@ -75,7 +74,18 @@
     window.open('https://wa.me/' + c.waPhone + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
     location.href = 'thanks/';
   };
-  $('payGrowBtn').onclick = function () { $('pDone').textContent = 'שילמתי, שליחת ההזמנה'; };
+
+  // Card payment: every "order" button goes straight to the Cardcom page, which collects the address.
+  // Cardcom redirects back to /order/thanks/ in this tab, so sessionStorage carries the order for Purchase.
+  if (c.payUrl) {
+    var goPay = function () {
+      track('InitiateCheckout', { currency: 'ILS', value: c.price, num_items: 1, content_name: 'חפיסת באבא' });
+      try { sessionStorage.setItem('babaOrder', JSON.stringify({ id: 'CARD-' + Date.now().toString(36).toUpperCase(), qty: 1, total: c.price, card: true })); } catch (x) {}
+    };
+    [].forEach.call(document.querySelectorAll('a[href="#order"], #payCardBtn'), function (a) { a.href = c.payUrl; a.addEventListener('click', goPay); });
+    form.hidden = true; $('payCard').hidden = false;
+    $('useBit').onclick = function () { $('payCard').hidden = true; form.hidden = false; form.scrollIntoView({ behavior: 'smooth' }); };
+  }
 
   $('pBit').textContent = c.bitPhone;
   $('pBitName').textContent = 'על שם ' + c.bitName;
