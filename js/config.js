@@ -6,7 +6,7 @@ window.BABA_CONFIG = {
 
   payUrl: "https://secure.cardcom.solutions/EA/EA5/eJTbBwKZN0G6487gn05XyQ", // Cardcom payment page (collects shipping address). Empty = Bit / PayBox form only
   bitPhone: "058-5515948",  // Bit / PayBox number
-  bitName: "באבא",
+  bitName: "באבא (אלון ג'ייקוב)",
   waPhone: "972509333025",  // WhatsApp number that receives orders (international format)
 
   metaPixelId: "1494886862561443",          // Meta Pixel ID (digits only). Empty = pixel not loaded
